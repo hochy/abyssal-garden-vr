@@ -107,8 +107,10 @@ with the same VR mode, comfort options and VR controls panel. Its menu has an **
 | **Mine** | A Descent-style reactor mine carved out of rock, flown in a Pyro-GX | [hoyajavis](https://github.com/hoyajavis/abyssal-mine) | [/maps/mine/](https://abyssal-garden-vr.vercel.app/maps/mine/) |
 | **Asteroid** | 15 Eunomia: walk round a small asteroid with its own gravity, jump, and fly on a jetpack | [JNobleA](https://github.com/JNobleA/15-Eunomia) | [/maps/asteroid/](https://abyssal-garden-vr.vercel.app/maps/asteroid/) |
 | **Infinite** | An endless procedural sea to play as one of ten creatures (crab to whale), with hunting bots; solo here | [alexz006](https://github.com/alexz006/abyssal-infinite) | [/maps/infinite/](https://abyssal-garden-vr.vercel.app/maps/infinite/) |
+| **Great Wave** | Hokusai's *Under the Wave off Kanagawa* (c. 1831, public domain) as a woodblock-print world: the curling wave, its claws of foam, the boats and Fuji, all made from code | this repo (own small WebGPU engine) | [/maps/wave/](https://abyssal-garden-vr.vercel.app/maps/wave/) |
 
-All are MIT-licensed forks of Abyssal Garden; each map folder keeps its source (`maps/<name>/source`, built with
+The first five are MIT-licensed forks of Abyssal Garden; the Great Wave is new, written for this repo, and uses no image
+of the print (the painting itself is public domain). Each map folder keeps its source (`maps/<name>/source`, built with
 `npm run build` there) and its license. In VR the Mine is flown like the garden is swum (no roll on the sticks; your
 head does that). On the Asteroid the headset drives the game's own walking and jetpack: the ground under you is your
 floor wherever you are on the asteroid. Move stick walks (or thrusts, in the air) where you look, the other stick turns

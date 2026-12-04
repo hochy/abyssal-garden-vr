@@ -1,0 +1,13 @@
+{
+  "name": "great-wave-vr",
+  "private": true,
+  "description": "Inside Hokusai's Great Wave: a WebGPU + WebXR painting world, one HTML file (a map of Abyssal Garden VR)",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:readable": "node build.mjs --readable"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
