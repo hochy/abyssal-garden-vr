@@ -109,7 +109,7 @@
     ui(false); bVR.textContent = 'Back in VR';
     s.requestAnimationFrame(xrFrame);
   }
-  bVR.onclick = enter;
+  bVR.onclick = () => leaveMenu(enter); // unapplied menu choices: the apply / drop question first
 
   let xLast = 0, xDyn = 0, xN = 0, xG = 0, xGN = 0, xLog = 0, turnHeld = false, burstHeld = false, vig = 0;
   function xrFrame(now, xf) {

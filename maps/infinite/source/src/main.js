@@ -607,6 +607,8 @@ const go = (vr) => {
   if (!mob) capture();
 };
 bDive.onclick = go; $('o').onclick = () => ui(true);
+// Enter VR (xr.js) goes through this too, so graphics and world choices made before it are applied, not dropped
+let leaveMenu = (then) => then();
 // The graphics and the world panels. Their rows are one list of choices: detail level, water, the settings of GFX
 // (the last two of them are shown higher up: Surface right under Detail, Frame rate under Resolution),
 // then those of WORLD (creatures, time of day, colours, floating rocks).
@@ -635,6 +637,7 @@ bDive.onclick = go; $('o').onclick = () => ui(true);
   // them, or stay. Going from tab to tab does not ask (the dot on Graphics and World shows what is waiting).
   let after = null;
   const leave = (then) => { if (pick.join() === was.join()) then(); else { after = then; $('u').hidden = false; $('ua').focus(); } };
+  leaveMenu = leave;
   $('ud').onclick = () => { $('u').hidden = true; pick.splice(0, pick.length, ...was); mark(); after(); };
   $('uk').onclick = () => { $('u').hidden = true; };
   $('ua').onclick = () => {
