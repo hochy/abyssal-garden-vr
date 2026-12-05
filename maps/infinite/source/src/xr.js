@@ -131,6 +131,9 @@
     for (const src of s.inputSources) {
       // the menu button on the left controller (xr-standard index 7 on Quest Touch) leaves VR
       if (src.handedness === 'left' && src.gamepad?.buttons[7]?.pressed) s.end().catch(() => 0);
+      // and, in case the browser keeps that button for itself, squeezing both grips for a second does too
+      { const g = (s.__g ||= { l: 0, r: 0, t: 0 }); g[src.handedness[0]] = src.gamepad?.buttons[1]?.pressed ? 1 : 0;
+        if (g.l && g.r) { const now = performance.now(); if (!g.t) g.t = now; else if (now - g.t > 1000) { g.t = 0; s.end().catch(() => 0); } } else g.t = 0; }
       const gp = src.gamepad;
       if (gp && gp.axes.length >= 4) {
         const ax = dz(gp.axes[2]), ay = dz(gp.axes[3]), b = gp.buttons;
