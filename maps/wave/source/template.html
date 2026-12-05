@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang=en>
+<head>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>The Great Wave · Abyssal Garden VR</title>
+<meta name=description content="Step inside Hokusai's Great Wave off Kanagawa: a woodblock print you can swim through in your browser or in VR. WebGPU, one HTML file.">
+<style>
+:root { --ink: #12233a; --pru: #1f3f62; --paper: #efe6cf; --cream: #f6efdc; --blue: #8fb0bd; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #d9cfb5; color: var(--ink); font: 500 16px/1.4 Georgia, 'Times New Roman', serif; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; transition: filter .6s; }
+.m #c, .l #c { filter: blur(3px) brightness(.9); }
+#m { position: fixed; inset: 0; display: grid; place-content: center; gap: 1.1rem; padding: 1.2rem; overflow-y: auto; text-align: center; transition: opacity .4s, visibility .4s; }
+.g #m { opacity: 0; visibility: hidden; }
+#card { width: min(36rem, 100%); padding: 1.8rem 1.6rem 1.4rem; background: #f3ead3ee; border: 3px solid var(--ink); box-shadow: .5rem .5rem 0 #12233a55; }
+h1 { margin: 0; font-size: clamp(2rem, 7vw, 3.2rem); font-weight: 700; letter-spacing: .02em; line-height: 1.05; color: var(--pru); }
+h1 small { display: block; margin-top: .35rem; font-size: .38em; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+#s { margin: .9rem 0 0; letter-spacing: .1em; text-transform: uppercase; font-size: .85rem; }
+.l #b, .e #b { display: none; }
+#b { display: grid; gap: .7rem; margin-top: 1.2rem; }
+#r1 { display: grid; grid-template-columns: 1fr; gap: .7rem; }
+.vr #r1 { grid-template-columns: 1fr 1fr; }
+button { font: inherit; cursor: pointer; border: 2px solid var(--ink); background: var(--cream); color: var(--ink); padding: .7rem 1rem; letter-spacing: .08em; text-transform: uppercase; font-size: .95rem; }
+button:hover { background: #fff8e6; }
+#d { background: var(--pru); color: var(--cream); font-size: 1.15rem; }
+#d:hover { background: #29507a; }
+#v { display: none; background: #c8553d; border-color: #6d2316; color: #fff8ea; font-size: 1.15rem; }
+.vr #v { display: block; }
+#vo { display: none; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.vr #vo { display: grid; }
+#vo button { font-size: .8rem; padding: .45rem; }
+#vn { margin: 0; color: #8d2b1a; font-size: .9rem; }
+#vn[hidden] { display: none; }
+#k { display: grid; grid-template-columns: auto 1fr; gap: .35rem .8rem; margin: .4rem auto 0; text-align: left; font-size: .9rem; }
+#k b, #k i { justify-self: end; font-style: normal; font-weight: 600; font-family: ui-monospace, Consolas, monospace; font-size: .8rem; padding: .1rem .45rem; border: 1.5px solid var(--ink); background: var(--cream); }
+#k .vr { display: none; }
+.vr #k .vr { display: contents; }
+#k em { grid-column: 1 / -1; font-style: normal; text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; color: var(--pru); margin-top: .5rem; }
+#f { width: min(36rem, 100%); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; font-size: .82rem; }
+#f a { color: var(--ink); }
+#cr { margin: 0; font-size: .78rem; color: #3b4a5c; text-align: left; }
+</style>
+</head>
+<body class=l>
+<canvas id=c></canvas>
+<div id=m>
+  <div id=card>
+    <h1>The Great Wave<small>after Hokusai · a print to swim through</small></h1>
+    <p id=s>Carving the blocks…</p>
+    <div id=b>
+      <div id=r1><button id=d>Step inside</button><button id=v>Enter VR</button></div>
+      <div id=vo><button class=vt>Snap turn</button><button class=vt>Vignette on</button></div>
+      <p id=vn hidden></p>
+      <div id=k>
+        <b>W A S D</b><span>Swim where you look</span>
+        <b>Q / E</b><span>Down / up</span>
+        <b>Shift</b><span>Faster</span>
+        <b>Mouse</b><span>Look (click the scene)</span>
+        <b>Esc</b><span>This card</span>
+        <span class=vr><em>In VR</em>
+        <i data-x=move>Left stick</i><span>Glide where you look</span>
+        <i data-x=turn>Right stick</i><span>Turn · rise / sink</span>
+        <i data-x=point>Trigger</i><span>Glide where you point</span>
+        <i data-x=fast>Grip</i><span>Faster</span>
+        <i data-x=next>A / X</i><span>Back under the wave</span>
+        <i>Pinch</i><span>Hands: glide where you point</span></span>
+      </div>
+    </div>
+  </div>
+  <div id=f>
+    <a href=../../>← All maps</a>
+    <a href=https://github.com/hochy/abyssal-garden-vr target=_blank>Source</a>
+    <p id=cr>A 3D interpretation of Katsushika Hokusai's <i>Under the Wave off Kanagawa</i> (c. 1831), public domain. Made from code: no image of the print is used.</p>
+  </div>
+</div>
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>
