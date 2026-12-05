@@ -34,7 +34,7 @@ not allow VR on a file opened straight from disk.
 | Turn | Right stick left / right | Turn your body |
 | Swim faster | Hold grip | |
 | Next viewpoint | A / X | |
-| Leave VR | Menu button (left controller), or squeeze both grips for a second | |
+| Leave VR | Squeeze both grips for a second | |
 
 These are the defaults, and the start menu lists them next to the keyboard keys. **To change them, click a control in
 the VR controls list** (on the computer, or with the controller's laser on the Quest before you enter VR):
@@ -115,7 +115,7 @@ of the print (the painting itself is public domain). Each map folder keeps its s
 `npm run build` there) and its license. In VR the Mine is flown like the garden is swum (no roll on the sticks; your
 head does that). On the Asteroid the headset drives the game's own walking and jetpack: the ground under you is your
 floor wherever you are on the asteroid. Move stick walks (or thrusts, in the air) where you look, the other stick turns
-and thrusts up / down, A / X jumps (hold it to fly), grip boosts. In every map the left controller's menu button (or both grips held for a second) leaves VR.
+and thrusts up / down, A / X jumps (hold it to fly), grip boosts. In every map squeezing both grips for a second leaves VR (Quest Browser keeps the menu button for itself).
 
 In **Infinite** you play a creature (or a free camera) in the game's own way: the move stick swims where you look, the
 other stick turns and rises / sinks, the trigger bites (or strikes, or feeds), grip swims faster, A / X is a burst of
