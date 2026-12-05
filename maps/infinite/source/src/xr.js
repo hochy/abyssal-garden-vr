@@ -129,6 +129,8 @@
     // ---- input: the sticks and buttons become the game's keys
     let mx = 0, my = 0, tx = 0, ty = 0, fast = 0, bite = 0, gur = 0, burst = false, pinch = false;
     for (const src of s.inputSources) {
+      // the menu button on the left controller (xr-standard index 7 on Quest Touch) leaves VR
+      if (src.handedness === 'left' && src.gamepad?.buttons[7]?.pressed) s.end().catch(() => 0);
       const gp = src.gamepad;
       if (gp && gp.axes.length >= 4) {
         const ax = dz(gp.axes[2]), ay = dz(gp.axes[3]), b = gp.buttons;

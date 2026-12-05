@@ -156,6 +156,8 @@
     // ---- input
     let mx = 0, my = 0, tx = 0, ty = 0, fast = 0, px = 0, py = 0, pz = 0, btn = false;
     for (const src of s.inputSources) {
+      // the menu button on the left controller (xr-standard index 7 on Quest Touch) leaves VR
+      if (src.handedness === 'left' && src.gamepad?.buttons[7]?.pressed) s.end().catch(() => 0);
       const gp = src.gamepad;
       let point = false;
       if (gp && gp.axes.length >= 4) { // a controller: its buttons as mapped in the menu
