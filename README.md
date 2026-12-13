@@ -110,6 +110,7 @@ with the same VR mode, comfort options and VR controls panel. Its menu has an **
 | **Infinite** | An endless procedural sea to play as one of ten creatures (crab to whale), with hunting bots; solo here | [alexz006](https://github.com/alexz006/abyssal-infinite) | [/maps/infinite/](https://abyssal-garden-vr.vercel.app/maps/infinite/) |
 | **Great Wave** | Hokusai's *Under the Wave off Kanagawa* (c. 1831, public domain) as a woodblock-print world: the curling wave, its claws of foam, the boats and Fuji, all made from code | this repo (own small WebGPU engine) | [/maps/wave/](https://abyssal-garden-vr.vercel.app/maps/wave/) |
 | **Old Baths** | An abandoned public baths at golden hour: low sun through tall arched windows, shafts of light in the dust, still water in the old pool, a torch for the dark corners. Walked, not swum | this repo (own small WebGPU engine) | [/maps/baths/](https://abyssal-garden-vr.vercel.app/maps/baths/) |
+| **Tiled Maze** | A new maze every visit, grown from a seed: white-tiled corridors, sunken pool rooms, light wells, and a sunlit way out to find. The seed is in the link (`?seed=`), so a good maze can be shared; New maze rolls another | this repo (own small WebGPU engine) | [/maps/maze/](https://abyssal-garden-vr.vercel.app/maps/maze/) |
 
 The first five are MIT-licensed forks of Abyssal Garden. The Great Wave and the Old Baths are new, written for this
 repo from code alone: no images, models or textures (the Great Wave's painting is public domain). Each map folder keeps its source (`maps/<name>/source`, built with
