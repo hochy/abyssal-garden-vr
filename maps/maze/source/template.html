@@ -11,7 +11,7 @@
 html, body { margin: 0; height: 100%; overflow: hidden; background: #0d1312; color: var(--ink); font: 500 16px/1.4 Georgia, 'Times New Roman', serif; }
 #c { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; transition: filter .6s; }
 .m #c, .l #c { filter: blur(3px) brightness(.7); }
-#m { position: fixed; inset: 0; display: grid; place-content: center; gap: 1.1rem; padding: 1.2rem; overflow-y: auto; text-align: center; transition: opacity .4s, visibility .4s; }
+#m { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; gap: 1.1rem; padding: 1.2rem; overflow-y: auto; text-align: center; transition: opacity .4s, visibility .4s; }
 .g #m { opacity: 0; visibility: hidden; }
 #card { width: min(36rem, 100%); padding: 1.8rem 1.6rem 1.4rem; background: #0f1716e6; border: 1px solid #7fe0d655; border-radius: .4rem; box-shadow: 0 1rem 3rem #000a; }
 h1 { margin: 0; font-size: clamp(2rem, 7vw, 3.2rem); font-weight: 700; letter-spacing: .02em; line-height: 1.05; color: var(--pru); }
@@ -45,6 +45,8 @@ button:hover { background: #263735; }
 #f { width: min(36rem, 100%); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; font-size: .82rem; }
 #f a { color: var(--ink); }
 #cr { margin: 0; font-size: .78rem; color: #93aaa6; text-align: left; }
+#m > :first-child { margin-top: auto; } #m > :last-child { margin-bottom: auto; }
+#m > * { flex-shrink: 0; }
 </style>
 </head>
 <body class=l>
