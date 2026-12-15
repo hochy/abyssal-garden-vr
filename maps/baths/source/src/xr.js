@@ -83,10 +83,10 @@
       xref = await s.requestReferenceSpace('local');
     } catch (e) { s.end().catch(() => 0); return say2('VR did not start: ' + e.message); }
     console.log('[xr] session through ' + (glL ? 'WebGL (copy per eye)' : 'the WebGPU binding'));
-    xs = s; Object.assign(F, VR_START); place = true; held.clear(); xN = xT = 0; UB[51] = 8;
+    xs = s; Object.assign(F, VR_START); place = true; held.clear(); xN = xT = 0; UB[51] = 8; UB[57] = 1;
     s.addEventListener('selectstart', (e) => held.add(e.inputSource));
     s.addEventListener('selectend', (e) => held.delete(e.inputSource));
-    s.addEventListener('end', () => { xs = null; UB[50] = 0; UB[51] = quest ? 8 : 24; F.y = EYE; UB[52] = UB[53] = 0.5; UB[54] = UB[55] = 0; W = 0; resize(); ui(true); bVR.textContent = 'Enter VR'; });
+    s.addEventListener('end', () => { xs = null; UB[50] = 0; UB[57] = 0; UB[51] = quest ? 8 : 24; F.y = EYE; UB[52] = UB[53] = 0.5; UB[54] = UB[55] = 0; W = 0; resize(); ui(true); bVR.textContent = 'Enter VR'; });
     ui(false); bVR.textContent = 'Back in VR';
     s.requestAnimationFrame(xrFrame);
   }

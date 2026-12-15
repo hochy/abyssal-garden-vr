@@ -179,7 +179,10 @@ override SRGB = 0.;
   if (z >= 1.) { c = SKY; } else { let w = g.ivp * vec4f(ndc, z, 1.); dw = distance(w.xyz / w.w, g.cam.xyz); }
   // the damp air, lit where the sun comes down a well
   let n = max(g.dz.w, 1.); let te = min(dw, 24.);
-  let j = .5 + (hash(fc * .731 + 3.1) - .5) * .6;
+  // the steps' jitter: per pixel on a screen, but in VR tied to the view direction, since the same pattern in front of
+  // both eyes reads as a screen hanging in front of your face that follows your head
+  let jk = select(fc * .731, dir.xz * 517. + dir.y * 211., g.fl.y > .5);
+  let j = .5 + (hash(jk + 3.1) - .5) * .6;
   var acc = 0.;
   for (var k = 0.; k < n; k += 1.) { acc += sunlit(g.cam.xyz + dir * te * (k + j) / n); }
   c += SUNC * acc * te / n * .012 * (.4 + 1.2 * pow(max(dot(dir, SUN), 0.), 4.));
@@ -187,7 +190,7 @@ override SRGB = 0.;
   c = mix(c, vec3f(.05, .065, .07), (1. - exp(-te * .03)) * .45);
   c *= .9;
   c = clamp(c * (2.51 * c + .03) / (c * (2.43 * c + .59) + .14), vec3f(0.), vec3f(1.));
-  c *= .975 + .05 * hash(fc + fract(g.cam.w) * 91.);
+  if (g.fl.y < .5) { c *= .975 + .05 * hash(fc + fract(g.cam.w) * 91.); } // film grain, not in VR (same reason)
   let uv = fc * g.res.zw - g.xr.xy;
   c *= 1. - dot(uv, uv) * .4;
   c *= 1. - g.dz.z * smoothstep(.1, .36, length(uv));
