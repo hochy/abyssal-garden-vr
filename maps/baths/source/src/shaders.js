@@ -250,10 +250,8 @@ override SRGB = 0.;
   if (z >= 1.) { c = sky(dir); } else { let w = g.ivp * vec4f(ndc, z, 1.); dw = distance(w.xyz / w.w, g.cam.xyz); }
   // dust in the air, lit where the sun comes through: marched from the eye to the surface
   let n = max(g.dz.w, 1.); let te = min(dw, 45.);
-  // the steps' jitter: per pixel on a screen, but in VR tied to the view direction, since the same pattern in front of
-  // both eyes reads as a screen hanging in front of your face that follows your head
-  let jk = select(fc * .731, dir.xz * 517. + dir.y * 211., g.fl.y > .5);
-  let j = .5 + (hash(jk + 3.1) - .5) * .6;
+  // the steps' jitter: per pixel on a screen; none in VR, where any fine pattern in the shafts reads as static
+  let j = .5 + select((hash(fc * .731 + 3.1) - .5) * .6, 0., g.fl.y > .5);
   var acc = 0.;
   for (var k = 0.; k < n; k += 1.) {
     let q = g.cam.xyz + dir * te * (k + j) / n;
