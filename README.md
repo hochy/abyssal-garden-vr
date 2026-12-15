@@ -34,7 +34,7 @@ not allow VR on a file opened straight from disk.
 | Turn | Right stick left / right | Turn your body |
 | Swim faster | Hold grip | |
 | Next viewpoint | A / X | |
-| Leave VR | Menu button (left controller), or squeeze both grips for a second | |
+| Leave VR | Squeeze both grips for a second | |
 
 These are the defaults, and the start menu lists them next to the keyboard keys. **To change them, click a control in
 the VR controls list** (on the computer, or with the controller's laser on the Quest before you enter VR):
@@ -109,13 +109,15 @@ with the same VR mode, comfort options and VR controls panel. Its menu has an **
 | **Asteroid** | 15 Eunomia: walk round a small asteroid with its own gravity, jump, and fly on a jetpack | [JNobleA](https://github.com/JNobleA/15-Eunomia) | [/maps/asteroid/](https://abyssal-garden-vr.vercel.app/maps/asteroid/) |
 | **Infinite** | An endless procedural sea to play as one of ten creatures (crab to whale), with hunting bots; solo here | [alexz006](https://github.com/alexz006/abyssal-infinite) | [/maps/infinite/](https://abyssal-garden-vr.vercel.app/maps/infinite/) |
 | **Great Wave** | Hokusai's *Under the Wave off Kanagawa* (c. 1831, public domain) as a woodblock-print world: the curling wave, its claws of foam, the boats and Fuji, all made from code | this repo (own small WebGPU engine) | [/maps/wave/](https://abyssal-garden-vr.vercel.app/maps/wave/) |
+| **Old Baths** | An abandoned public baths at golden hour: low sun through tall arched windows, shafts of light in the dust, still water in the old pool, a torch for the dark corners. Walked, not swum | this repo (own small WebGPU engine) | [/maps/baths/](https://abyssal-garden-vr.vercel.app/maps/baths/) |
+| **Tiled Maze** | A new maze every visit, grown from a seed: white-tiled corridors, sunken pool rooms, light wells, and a sunlit way out to find. The seed is in the link (`?seed=`), so a good maze can be shared; New maze rolls another | this repo (own small WebGPU engine) | [/maps/maze/](https://abyssal-garden-vr.vercel.app/maps/maze/) |
 
-The first five are MIT-licensed forks of Abyssal Garden; the Great Wave is new, written for this repo, and uses no image
-of the print (the painting itself is public domain). Each map folder keeps its source (`maps/<name>/source`, built with
+The first five are MIT-licensed forks of Abyssal Garden. The Great Wave and the Old Baths are new, written for this
+repo from code alone: no images, models or textures (the Great Wave's painting is public domain). Each map folder keeps its source (`maps/<name>/source`, built with
 `npm run build` there) and its license. In VR the Mine is flown like the garden is swum (no roll on the sticks; your
 head does that). On the Asteroid the headset drives the game's own walking and jetpack: the ground under you is your
 floor wherever you are on the asteroid. Move stick walks (or thrusts, in the air) where you look, the other stick turns
-and thrusts up / down, A / X jumps (hold it to fly), grip boosts. In every map the left controller's menu button (or both grips held for a second) leaves VR.
+and thrusts up / down, A / X jumps (hold it to fly), grip boosts. In every map squeezing both grips for a second leaves VR (Quest Browser keeps the menu button for itself).
 
 In **Infinite** you play a creature (or a free camera) in the game's own way: the move stick swims where you look, the
 other stick turns and rises / sinks, the trigger bites (or strikes, or feeds), grip swims faster, A / X is a burst of

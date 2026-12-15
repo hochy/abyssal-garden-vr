@@ -11,7 +11,7 @@
 html, body { margin: 0; height: 100%; overflow: hidden; background: #d9cfb5; color: var(--ink); font: 500 16px/1.4 Georgia, 'Times New Roman', serif; }
 #c { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; transition: filter .6s; }
 .m #c, .l #c { filter: blur(3px) brightness(.9); }
-#m { position: fixed; inset: 0; display: grid; place-content: center; gap: 1.1rem; padding: 1.2rem; overflow-y: auto; text-align: center; transition: opacity .4s, visibility .4s; }
+#m { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; gap: 1.1rem; padding: 1.2rem; overflow-y: auto; text-align: center; transition: opacity .4s, visibility .4s; }
 .g #m { opacity: 0; visibility: hidden; }
 #card { width: min(36rem, 100%); padding: 1.8rem 1.6rem 1.4rem; background: #f3ead3ee; border: 3px solid var(--ink); box-shadow: .5rem .5rem 0 #12233a55; }
 h1 { margin: 0; font-size: clamp(2rem, 7vw, 3.2rem); font-weight: 700; letter-spacing: .02em; line-height: 1.05; color: var(--pru); }
@@ -40,6 +40,8 @@ button:hover { background: #fff8e6; }
 #f { width: min(36rem, 100%); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; font-size: .82rem; }
 #f a { color: var(--ink); }
 #cr { margin: 0; font-size: .78rem; color: #3b4a5c; text-align: left; }
+#m > :first-child { margin-top: auto; } #m > :last-child { margin-bottom: auto; }
+#m > * { flex-shrink: 0; }
 </style>
 </head>
 <body class=l>
@@ -64,7 +66,7 @@ button:hover { background: #fff8e6; }
         <i data-x=point>Trigger</i><span>Glide where you point</span>
         <i data-x=fast>Grip</i><span>Faster</span>
         <i data-x=next>A / X</i><span>Back under the wave</span>
-        <i>Menu (left)</i><span>Leave VR (or squeeze both grips for a second)</span>
+        <i>Both grips</i><span>Hold 1 second: leave VR</span>
         <i>Pinch</i><span>Hands: glide where you point</span></span>
       </div>
     </div>
