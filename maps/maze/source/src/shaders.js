@@ -13,6 +13,7 @@ const WT = 0.3;                         // wall thickness
 const WI = 0.7, WH = 1.4;               // light wells: inset from the cell's walls, height above the ceiling
 const PI0 = 1.3, PD = 1.4, WL = -0.22;  // pools: inset from the room's walls, depth, water level
 const SUN = (() => { const v = [0.32, 1, 0.22], l = Math.hypot(...v); return v.map((c) => c / l); })(); // towards the sun
+let FX = null;                          // fever mode's narrator (fever.js), when it is on
 const wf = (x) => (Number.isInteger(x) ? x + '.' : String(x));
 
 const S_G = /*wgsl*/`

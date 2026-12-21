@@ -26,7 +26,13 @@ button:hover { background: #263735; }
 #d { background: var(--pru); color: #0f1716; border-color: var(--pru); font-size: 1.15rem; }
 #d:hover { background: #a6efe7; }
 #mi { margin: .6rem 0 0; font-size: .9rem; color: #b9cfcb; }
-#nm { font-size: .8rem; padding: .45rem; }
+#r2 { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+#r2 button { font-size: .8rem; padding: .45rem; }
+.fever #fv { background: #c8553d; border-color: #6d2316; color: #fff8ea; }
+#say { position: fixed; left: 50%; bottom: 9%; transform: translateX(-50%); width: min(40rem, 90%); padding: .7rem 1.2rem; background: #081211d9; border: 1px solid var(--pru); color: #eef6f4; font-size: 1.15rem; font-style: italic; text-align: center; pointer-events: none; opacity: 0; transition: opacity .6s; }
+#say::before { content: 'the maze says'; display: block; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; font-style: normal; color: var(--pru); margin-bottom: .2rem; }
+.says #say { opacity: 1; }
+.m #say { opacity: 0; }
 #win { position: fixed; left: 50%; top: 12%; transform: translateX(-50%); padding: .8rem 1.4rem; background: #0f1716e6; border: 1px solid var(--pru); color: var(--pru); font-size: 1.2rem; letter-spacing: .06em; text-align: center; pointer-events: none; opacity: 0; transition: opacity .8s; }
 .won #win { opacity: 1; }
 .m #win { opacity: 0; }
@@ -59,7 +65,7 @@ button:hover { background: #263735; }
     <div id=b>
       <div id=r1><button id=d>Find the way out</button><button id=v>Enter VR</button></div>
       <div id=vo><button class=vt>Snap turn</button><button class=vt>Vignette on</button></div>
-      <button id=nm>New maze</button>
+      <div id=r2><button id=nm>New maze</button><button id=fv title="Same maze, but it lies to you and talks about it">Fever mode: off</button></div>
       <p id=vn hidden></p>
       <div id=k>
         <b>W A S D</b><span>Walk</span>
@@ -87,6 +93,7 @@ button:hover { background: #263735; }
   </div>
 </div>
 <div id=win></div>
+<div id=say></div>
 <script>
 /*SCRIPT*/
 </script>

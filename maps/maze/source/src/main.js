@@ -145,6 +145,7 @@ function draw(e, post, outPass, vp) {
   r.setBindGroup(0, bg);
   if (gWater.n) { r.setPipeline(pWater); r.setVertexBuffer(0, gWater.vb); r.setIndexBuffer(gWater.ib, 'uint32'); r.drawIndexed(gWater.n); }
   r.setPipeline(pWorld); r.setVertexBuffer(0, gHall.vb); r.setIndexBuffer(gHall.ib, 'uint32'); r.drawIndexed(gHall.n);
+  if (FX) FX.draw(r);
   r.end();
   r = e.beginRenderPass(outPass); r.setPipeline(post); r.setBindGroup(0, bgPost);
   if (vp) r.setViewport(vp.x, vp.y, vp.width, vp.height, 0, 1);
@@ -182,6 +183,7 @@ function frame(now) {
     const mf = kf - kb, mr = kr - kl;
     let x = sin(F.yaw) * mf + cos(F.yaw) * mr, z = -cos(F.yaw) * mf + sin(F.yaw) * mr; const l = hypot(x, z); if (l > 1) { x /= l; z /= l; }
     move(dt, x, z, ks);
+    if (FX) FX.tick(dt);
     // a slow step's sway, and crouching
     const sw = hypot(F.vx, F.vz);
     F.y += (EYE - crouch * 0.65 + 0.025 * sin(F.t * 7.5) * min(1, sw / 1.5) - F.y) * (1 - Math.exp(-dt * 10));
@@ -218,6 +220,10 @@ $('d').onclick = go;
 // The seed goes in the address so the page can be bookmarked or shared and opens the same maze.
 { const u = new URL(location.href); if (u.searchParams.get('seed') !== String(SEED)) { u.searchParams.set('seed', SEED); history.replaceState(null, '', u); } }
 $('mi').textContent = `Maze no. ${SEED} · the way out is ${MAZE.len} rooms from the start`;
+// fever mode: same maze, with opinions (fever.js); the button reloads with it on or off
+$('fv').textContent = FEVER ? 'Fever mode: on' : 'Fever mode: off';
+if (FEVER) { body.classList.add('fever'); document.querySelector('h1 small').textContent = 'fever mode: the maze has opinions'; }
+$('fv').onclick = () => { const u = new URL(location.href); if (FEVER) u.searchParams.delete('fever'); else u.searchParams.set('fever', '1'); u.searchParams.delete('at'); location.href = u; };
 $('nm').onclick = () => { const u = new URL(location.href); u.searchParams.set('seed', 1 + floor(Math.random() * 999999)); u.searchParams.delete('at'); location.href = u; };
 let t0 = 0;
 function startClock() { if (!t0) t0 = performance.now(); }
@@ -228,7 +234,7 @@ function onOut() {
   $('win').textContent = `You found the way out${s ? ' in ' + mmss(s) : ''}`;
   $('mi').textContent = `Maze no. ${SEED} · solved${s ? ' in ' + mmss(s) : ''}. Try a new one?`;
   body.classList.add('won'); setTimeout(() => body.classList.remove('won'), 6000);
-  chime();
+  chime(); if (FX) FX.out();
   for (const src of xs?.inputSources || []) src.gamepad?.hapticActuators?.[0]?.pulse?.(0.6, 300);
 }
 canvas.addEventListener('click', () => { if (!menu && !document.pointerLockElement && !xs) canvas.requestPointerLock()?.catch?.(() => 0); });
