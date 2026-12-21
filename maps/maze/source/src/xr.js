@@ -146,6 +146,7 @@
     rot(dx, 0, dzz); move(dt, R[0], R[2], fast);
     rot(hx, hy, hz); rig[0] = F.x - R[0]; rig[1] = F.y - R[1]; rig[2] = F.z - R[2];
     F.yaw = rig[3] + hyaw; F.pit = Math.asin(clamp(hfy, -1, 1));
+    if (FX) FX.tick(dt);
     const want = opt.vig ? min(1, hypot(F.vx, F.vz) / 3) * 0.6 + turning * 0.7 : 0;
     vig += (min(want, 0.9) - vig) * (1 - exp(-dt * 6));
     if ((xT += dt, ++xN, xT) > 2) { console.log(`[xr] ${(xN / xT).toFixed(0)} fps  ${W}x${TH} per eye`); xN = xT = 0; }

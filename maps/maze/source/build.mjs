@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { transformSync } from 'esbuild';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const FILES = ['shaders.js', 'scene.js', 'main.js', 'xr.js']; // concatenation order matters
+const FILES = ['shaders.js', 'scene.js', 'main.js', 'xr.js', 'fever.js']; // concatenation order matters
 const dev = process.argv.includes('--dev'), readable = dev || process.argv.includes('--readable');
 const out = dev ? 'dev.html' : 'index.html';
 

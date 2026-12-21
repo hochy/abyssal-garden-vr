@@ -11,6 +11,9 @@
 const { sin, cos, sqrt, abs, min, max, floor, PI, atan2, hypot, exp, pow, round } = Math;
 const SEED = (() => { const s = +new URLSearchParams(location.search).get('seed'); return s >= 1 && s < 1e9 ? s | 0 : 1 + floor(Math.random() * 999999); })();
 let seed = SEED;
+// Fever mode (?fever=1): the maze has opinions. A few dead ends get a painted doorway onto daylight (it is a wall), and
+// the maze talks to you (fever.js). The layout is the same maze as without it, for the same seed.
+const FEVER = new URLSearchParams(location.search).get('fever') === '1';
 const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
 for (let i = 0; i < 8; i++) rnd(); // (the first few numbers of this generator follow the seed too closely)
 const X0 = -N * C / 2;                                  // the maze's corner (x and z)
@@ -73,9 +76,28 @@ const MAZE = (() => {
       for (const [a, b] of DIRS) if (inside(i + a, j + b) && d[i + a][j + b] < 0 && isOpen(i, j, a, b)) { d[i + a][j + b] = d[i][j] + 1; qq.push([i + a, j + b]); }
     }
   };
+  // fever mode's painted doorways: up to three dead ends away from the start, each on the wall facing the way in.
+  // (their own random numbers, so the maze itself stays the same as without fever mode)
+  const fakes = [];
+  if (FEVER) {
+    let fs = SEED * 7 + 13; const frnd = () => ((fs = (fs * 48271) % 2147483647) - 1) / 2147483646;
+    for (let k = 0; k < 5; k++) frnd();
+    const ends = [];
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+      if (pool[i][j] || (i === ei && j === ej) || dist[i][j] < 4) continue;
+      const opens = DIRS.filter(([a, b]) => inside(i + a, j + b) && isOpen(i, j, a, b));
+      if (opens.length === 1) ends.push([i, j, -opens[0][0], -opens[0][1]]);
+    }
+    while (ends.length && fakes.length < 3) {
+      const [i, j, sx, sz] = ends.splice(floor(frnd() * ends.length), 1)[0];
+      if (fakes.some((f) => abs(f.i - i) + abs(f.j - j) < 4)) continue;
+      fakes.push({ i, j, side: [sx, sz] });
+    }
+  }
   for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (well[i][j]) spread(i, j, 1, 1.1);
+  for (const f of fakes) spread(f.i, f.j, 1.2, 1.2); // they glow like the real one
   spread(ei, ej, 1.6, 1.4);
-  return { E, S, pool, rooms, well, L, exit, side, len: dist[ei][ej] };
+  return { E, S, pool, rooms, well, L, exit, side, fakes, len: dist[ei][ej] };
 })();
 
 // the cells for the shaders: light (0..1 of 3), light well, pool, way out
@@ -145,6 +167,12 @@ function mazeMesh() {
     if (!(side[0] === 1 && ej === k)) box(B - T, 0, a - T, B + T, H, a + C + T, 1);
     if (!(side[1] === -1 && ei === k)) box(a - T, 0, X0 - T, a + C + T, H, X0 + T, 1);
     if (!(side[1] === 1 && ei === k)) box(a - T, 0, B - T, a + C + T, H, B + T, 1);
+  }
+  // fever mode: the painted doorways (a picture of the way out, on a wall)
+  for (const f of MAZE.fakes) {
+    const cx = X0 + (f.i + 0.5) * C, cz = X0 + (f.j + 0.5) * C, [sx, sz] = f.side, d = C / 2 - T - 0.004, hw = 0.85, ht = 2.5;
+    if (sx) { const x = cx + sx * d; quad([x, 0, cz - hw], [x, ht, cz - hw], [x, ht, cz + hw], [x, 0, cz + hw], [-sx, 0, 0], 5); }
+    else { const z = cz + sz * d; quad([cx - hw, 0, z], [cx + hw, 0, z], [cx + hw, ht, z], [cx - hw, ht, z], [0, 0, -sz], 5); }
   }
   // the way out: a short passage through the outer wall into daylight
   {
