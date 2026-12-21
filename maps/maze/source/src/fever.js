@@ -5,7 +5,7 @@
 // same pool again, keep walking into walls, or take your time. Everything it says is written here. On a screen the
 // lines appear as captions; in VR on a small panel that hangs in the air in front of you where you were looking (fixed
 // in the world, not to your head, so it never feels like a screen stuck to your face). Where the browser can speak,
-// it says them aloud too.
+// they are spoken too (recorded lines, voice/).
 // Nothing in fever mode moves you or the walls: it only lies to you.
 if (FEVER) {
   const pick = (a) => a[floor(Math.random() * a.length)];
@@ -104,7 +104,23 @@ struct O { @builtin(position) cp: vec4f, @location(0) uv: vec2f };
     Q.copyExternalImageToTexture({ source: cv }, { texture: tTex }, [1024, 256]);
   }
 
-  // the voice: the browser's own speech, if it has one, low and unhurried
+  // the voice: every line recorded once (ElevenLabs, voice "Daniel"), in ../voice/NN.mp3 numbered in the order the lines
+  // first appear in L above. Change or add a line and its recording has to be made again. Played through the page's
+  // sound (main.js) so it works in VR; the browser's own speech, if any, is only the fallback.
+  const VO = [...new Set(Object.values(L).flat())], vbuf = new Map();
+  let vsrc = null;
+  const load = (i) => { if (!vbuf.has(i)) vbuf.set(i, fetch(`voice/${String(i).padStart(2, '0')}.mp3`).then((r) => r.arrayBuffer()).then((b) => actx.decodeAudioData(b))); return vbuf.get(i); };
+  async function voiceLine(text) {
+    const i = VO.indexOf(text);
+    try {
+      if (i < 0 || !actx) throw 0;
+      const b = await load(i);
+      try { vsrc?.stop(); } catch {}
+      const src = actx.createBufferSource(), gn = actx.createGain(); gn.gain.value = 1.1;
+      src.buffer = b; src.connect(gn); gn.connect(actx.destination); src.start(); vsrc = src;
+      if (vbuf.size < VO.length) VO.forEach((_, k) => load(k).catch(() => 0)); // the rest, quietly, for next time
+    } catch { speak(text); }
+  }
   let voice = null;
   const findVoice = () => { const v = speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang)); voice = v.find((x) => /Daniel|UK English Male|Male|Arthur|Fred/i.test(x.name)) || v[0] || null; };
   try { findVoice(); speechSynthesis.onvoiceschanged = findVoice; } catch {}
@@ -118,7 +134,7 @@ struct O { @builtin(position) cp: vec4f, @location(0) uv: vec2f };
     const text = typeof key === 'string' && L[key] ? pick(L[key]) : key;
     quiet = 9; shown = 5 + text.length * 0.045;
     cap.textContent = text; body.classList.add('says');
-    paint(text); speak(text);
+    paint(text); voiceLine(text);
     // in VR: the panel 1.3 m ahead of where you are looking, a little below eye level, facing you
     const fx = sin(F.yaw), fz = -cos(F.yaw);
     tUB.set([F.x + fx * 1.3, F.y - 0.12, F.z + fz * 1.3, 0, cos(F.yaw) * 0.56, 0, sin(F.yaw) * 0.56, 0, 0, 0.14, 0, 0]);
